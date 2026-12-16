@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { checkPassage, type Refusal } from '../src/shared/gate.ts'
 import type { Passage } from '../src/shared/passage.ts'
 import { Allowance } from './allowance.ts'
-import { ask, minds, THOUGHT, type Answer, type Mind } from './minds.ts'
+import { ask, minds, mostTokens, type Answer, type Mind } from './minds.ts'
 import { character, scenes } from './scenes.ts'
 
 export type Recording = { scene: string; mind: string; passage: Passage; refused: Refusal[]; seconds: number; tokens: number }
@@ -37,7 +37,7 @@ export async function rehearse({ ask, minds, outDir, sleep, say = () => {} }: Op
 
     /** One attempt, after waiting for room. JSON that isn't a passage counts as broken. */
     const attempt = async (text: string): Promise<Answer & { seconds: number }> => {
-      const wait = allowance.waitFor(THOUGHT)
+      const wait = allowance.waitFor(mostTokens(mind))
       if (wait === null) { finished = "today's free allowance is used up"; return { ok: false, reason: finished, retryAfter: null, tokens: 0, seconds: 0 } }
       if (wait) await sleep(wait + 250)
       const began = performance.now(), answer = await ask(mind, character, text)

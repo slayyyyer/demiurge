@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { ask, minds } from '../rehearsal/minds.ts'
 import { character, schemaText, scenes } from '../rehearsal/scenes.ts'
 
-beforeEach(() => { vi.stubEnv('GEMINI_API_KEY', 'test-secret'); vi.stubEnv('GROQ_API_KEY', 'test-secret') })
+beforeEach(() => { vi.stubEnv('GOOGLE_KEY', 'test-secret'); vi.stubEnv('OPENROUTER_KEY', 'test-secret') })
 afterEach(() => vi.unstubAllEnvs())
 
 const reply = (body: unknown, status = 200, headers = {}) =>
@@ -20,13 +20,13 @@ test('a good answer comes back as data with its cost', async () => {
   expect(await ask(minds[0], 'who', 'what', thought('{"intent":"x","steps":[]}'))).toEqual({ ok: true, json: { intent: 'x', steps: [] }, tokens: 4321 })
 })
 
-test('it asks the named model, with room for 4,500 tokens', async () => {
+test('it asks the named model, with its room for an answer', async () => {
   for (const mind of minds) {
     const fetcher = thought('{}')
     await ask(mind, 'who', 'what', fetcher)
     const [url, options] = fetcher.mock.calls[0], body = JSON.parse(options!.body as string)
     expect(url).toBe(mind.url)
-    expect(body).toMatchObject({ model: mind.model, max_completion_tokens: 4500, response_format: { type: 'json_schema' },
+    expect(body).toMatchObject({ model: mind.model, max_tokens: mind.room, response_format: { type: 'json_schema' },
       messages: [{ role: 'system', content: 'who' }, { role: 'user', content: 'what' }] })
     expect(options!.body).not.toContain('test-secret')
     expect(new Headers(options!.headers).get('authorization')).toBe('Bearer test-secret')
@@ -45,9 +45,6 @@ test('running out of room is named, and not worth repeating', async () => {
 
 test('broken JSON is worth asking again at once', async () => {
   expect(await ask(minds[1], 'a', 'b', thought('Here is my passage!'))).toMatchObject({ ok: false, reason: 'broken JSON', retryAfter: 0, tokens: 4321 })
-  // Groq checks the answer itself, and reports a bad one as an error without saying what it cost.
-  expect(await ask(minds[1], 'a', 'b', reply({ error: { message: 'Failed to validate JSON', code: 'json_validate_failed' } }, 400)))
-    .toMatchObject({ ok: false, reason: 'broken JSON', retryAfter: 0, tokens: 7500 })
 })
 
 test('a refused key is explained without repeating it', async () => {
@@ -59,6 +56,21 @@ test('a refused key is explained without repeating it', async () => {
 test("Google's list-shaped errors and plain-text errors are both readable", async () => {
   expect(await ask(minds[0], 'a', 'b', reply([{ error: { message: 'model not found' } }], 404))).toMatchObject({ reason: expect.stringContaining('model not found') })
   expect(await ask(minds[0], 'a', 'b', reply('<html>bad gateway</html>', 502))).toMatchObject({ ok: false, retryAfter: 10 })
+})
+
+test('a failure inside a successful-looking reply is still a failure', async () => {
+  // OpenRouter answers 200 and puts the model host's own error in the body.
+  expect(await ask(minds[1], 'a', 'b', reply({ error: { message: 'Provider returned error', code: 429, metadata: { raw: 'busy upstream' } } })))
+    .toMatchObject({ ok: false, retryAfter: 60, reason: expect.stringContaining('busy upstream') })
+  expect(await ask(minds[1], 'a', 'b', reply({ choices: [{ error: { message: 'host fell over', code: 502 }, message: { content: '' }, finish_reason: 'error' }] })))
+    .toMatchObject({ ok: false, retryAfter: 10, reason: expect.stringContaining('host fell over') })
+})
+
+test('the two OpenRouter models share its 50 free requests a day', () => {
+  const shared = minds.filter(m => m.keyName === 'OPENROUTER_KEY')
+  expect(shared).toHaveLength(2)
+  expect(shared.reduce((sum, m) => sum + m.requestsPerDay, 0)).toBeLessThanOrEqual(50)
+  for (const mind of shared) expect(mind.model).toMatch(/:free$/)
 })
 
 test('a lost connection is reported, not thrown', async () => {

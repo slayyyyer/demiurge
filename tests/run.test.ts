@@ -9,7 +9,7 @@ import { ball } from './helpers.ts'
 let outDir: string
 beforeEach(() => {
   outDir = mkdtempSync(join(tmpdir(), 'demiurge-'))
-  vi.stubEnv('GEMINI_API_KEY', 'test-secret'); vi.stubEnv('GROQ_API_KEY', 'test-secret')
+  vi.stubEnv('GOOGLE_KEY', 'test-secret'); vi.stubEnv('OPENROUTER_KEY', 'test-secret')
 })
 afterEach(() => { rmSync(outDir, { recursive: true }); vi.unstubAllEnvs() })
 
@@ -72,10 +72,10 @@ test('a busy reply is waited out, but a wait of hours ends that model for now', 
 })
 
 test('a missing key skips that provider only', async () => {
-  vi.stubEnv('GEMINI_API_KEY', '')
+  vi.stubEnv('GOOGLE_KEY', '')
   const report = await rehearse({ ask: async () => good, minds, outDir, sleep })
   expect(recordings()).toHaveLength(12)
-  expect(report.notes.join()).toContain('GEMINI_API_KEY')
+  expect(report.notes.join()).toContain('GOOGLE_KEY')
 })
 
 test('recordings and the report never contain a key', async () => {

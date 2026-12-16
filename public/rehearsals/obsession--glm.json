@@ -1,0 +1,80 @@
+{
+ "scene": "obsession",
+ "mind": "glm",
+ "passage": {
+  "intent": "The rings stopped meaning anything, so today I make no ring; I make one small thing at my own scale and let the day pass slowly around it.",
+  "steps": [
+   {
+    "verb": "sky",
+    "sunHeight": 35,
+    "sunDirection": 40,
+    "sunColor": "#e8c27a",
+    "skyColor": "#b8c4d4",
+    "fog": 0.35,
+    "start": 0,
+    "duration": 90
+   },
+   {
+    "verb": "speak",
+    "start": 5,
+    "words": "No ring today."
+   },
+   {
+    "verb": "substance",
+    "name": "greyclay",
+    "color": "#8a8578",
+    "shine": 0.05,
+    "glow": 0
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "cone",
+     "radius": 1.5,
+     "height": 2.5
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "greyclay",
+    "softness": 1,
+    "roughness": 0.7,
+    "repeat": null,
+    "start": 20,
+    "duration": 40
+   },
+   {
+    "verb": "speak",
+    "start": 70,
+    "words": "Small enough that I could have made it on the first day."
+   },
+   {
+    "verb": "sky",
+    "sunHeight": 12,
+    "sunDirection": 60,
+    "sunColor": "#d98a4a",
+    "skyColor": "#7a6a70",
+    "fog": 0.5,
+    "start": 240,
+    "duration": 180
+   },
+   {
+    "verb": "sky",
+    "sunHeight": -8,
+    "sunDirection": 60,
+    "sunColor": "#aab4d8",
+    "skyColor": "#1e2438",
+    "fog": 0.25,
+    "start": 480,
+    "duration": 110
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 9.7,
+ "tokens": 1486
+}

@@ -1,0 +1,131 @@
+{
+ "scene": "should-not-stand",
+ "mind": "glm",
+ "passage": {
+  "intent": "I want to see whether clay can be made to hang in the air with nothing beneath it, to test what I have been obeying.",
+  "steps": [
+   {
+    "verb": "substance",
+    "name": "palestone",
+    "color": "#c8c4bc",
+    "shine": 0.2,
+    "glow": 0
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "column",
+     "radius": 3,
+     "height": 16
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "palestone",
+    "softness": 1,
+    "roughness": 0.2,
+    "repeat": null,
+    "start": 0,
+    "duration": 60
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "ball",
+     "radius": 6
+    },
+    "at": [
+     0,
+     18,
+     0
+    ],
+    "turn": 0,
+    "substance": "palestone",
+    "softness": 2,
+    "roughness": 0.3,
+    "repeat": null,
+    "start": 70,
+    "duration": 50
+   },
+   {
+    "verb": "speak",
+    "start": 130,
+    "words": "Now the part that frightens me."
+   },
+   {
+    "verb": "shape",
+    "mode": "carve",
+    "form": {
+     "kind": "block",
+     "width": 7,
+     "height": 9,
+     "depth": 7
+    },
+    "at": [
+     -3.5,
+     4,
+     -3.5
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 1,
+    "roughness": 0.5,
+    "repeat": {
+     "count": 2,
+     "offset": [
+      7,
+      0,
+      0
+     ],
+     "turn": 0
+    },
+    "start": 140,
+    "duration": 120
+   },
+   {
+    "verb": "shape",
+    "mode": "carve",
+    "form": {
+     "kind": "column",
+     "radius": 2.5,
+     "height": 14
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 1,
+    "roughness": 0.6,
+    "repeat": null,
+    "start": 270,
+    "duration": 90
+   },
+   {
+    "verb": "speak",
+    "start": 370,
+    "words": "Fall, then. I dare you."
+   },
+   {
+    "verb": "sky",
+    "sunHeight": 25,
+    "sunDirection": 90,
+    "sunColor": "#ffd9a0",
+    "skyColor": "#2a3550",
+    "fog": 0.15,
+    "start": 380,
+    "duration": 210
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 10.8,
+ "tokens": 1605
+}

@@ -1,0 +1,113 @@
+{
+ "scene": "should-not-stand",
+ "mind": "nemotron",
+ "passage": {
+  "intent": "I want to see whether clay must always touch the ground, because I am tired of obeying a rule I never chose.",
+  "steps": [
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "column",
+     "radius": 3,
+     "height": 12
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 0,
+    "roughness": 0.2,
+    "repeat": null,
+    "start": 0,
+    "duration": 40
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "block",
+     "width": 4,
+     "height": 3,
+     "depth": 4
+    },
+    "at": [
+     0,
+     14,
+     0
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 0,
+    "roughness": 0.1,
+    "repeat": null,
+    "start": 40,
+    "duration": 40
+   },
+   {
+    "verb": "shape",
+    "mode": "carve",
+    "form": {
+     "kind": "column",
+     "radius": 3,
+     "height": 12
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 1,
+    "roughness": 0,
+    "repeat": null,
+    "start": 80,
+    "duration": 90
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "block",
+     "width": 10,
+     "height": 2,
+     "depth": 10
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 2,
+    "roughness": 0.4,
+    "repeat": null,
+    "start": 170,
+    "duration": 70
+   },
+   {
+    "verb": "speak",
+    "start": 240,
+    "words": "It stays."
+   },
+   {
+    "verb": "sky",
+    "sunHeight": -20,
+    "sunDirection": 0,
+    "sunColor": "#aaaaaa",
+    "skyColor": "#0a0a12",
+    "fog": 0.1,
+    "start": 245,
+    "duration": 145
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 67.1,
+ "tokens": 6664
+}

@@ -1,0 +1,43 @@
+{
+ "scene": "anger",
+ "mind": "nemotron",
+ "passage": {
+  "intent": "I want to raise one low mound that asks nothing of the world, because I have just cleared away everything that begged for permission.",
+  "steps": [
+   {
+    "verb": "sky",
+    "sunHeight": 15,
+    "sunDirection": 225,
+    "sunColor": "#ffb380",
+    "skyColor": "#d8c8e0",
+    "fog": 0.15,
+    "start": 0,
+    "duration": 100
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "mound",
+     "radius": 2.5,
+     "height": 1.2
+    },
+    "at": [
+     10,
+     2,
+     10
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 1,
+    "roughness": 0.25,
+    "repeat": null,
+    "start": 120,
+    "duration": 200
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 45.8,
+ "tokens": 4343
+}

@@ -1,0 +1,45 @@
+{
+ "scene": "obsession",
+ "mind": "nemotron",
+ "passage": {
+  "intent": "I want to raise a single low mound at the center so the rings would have something solid to encircle instead of emptiness.",
+  "steps": [
+   {
+    "verb": "substance",
+    "name": "heartclay",
+    "color": "#d8d4c8",
+    "shine": 0.1,
+    "glow": 0
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "mound",
+     "radius": 6,
+     "height": 2
+    },
+    "at": [
+     0,
+     0,
+     2
+    ],
+    "turn": 0,
+    "substance": "heartclay",
+    "softness": 2.5,
+    "roughness": 0.2,
+    "repeat": null,
+    "start": 0,
+    "duration": 300
+   },
+   {
+    "verb": "speak",
+    "start": 0,
+    "words": "It does not ask anything."
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 88,
+ "tokens": 7855
+}

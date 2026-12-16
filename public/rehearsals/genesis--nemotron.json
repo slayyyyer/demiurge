@@ -1,0 +1,33 @@
+{
+ "scene": "genesis",
+ "mind": "nemotron",
+ "passage": {
+  "intent": "I want to raise a single low hill at the island's centre, because even bareness deserves one quiet landmark before anything else.",
+  "steps": [
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "mound",
+     "radius": 5,
+     "height": 3
+    },
+    "at": [
+     0,
+     0,
+     2
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 2.5,
+    "roughness": 0.1,
+    "repeat": null,
+    "start": 0,
+    "duration": 60
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 55.8,
+ "tokens": 3350
+}

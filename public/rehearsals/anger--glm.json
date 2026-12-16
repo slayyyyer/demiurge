@@ -1,0 +1,85 @@
+{
+ "scene": "anger",
+ "mind": "glm",
+ "passage": {
+  "intent": "The island is clean and I am done with apology; I want one thing that does not ask, a single dark spire at the centre that answers to nothing but its own height.",
+  "steps": [
+   {
+    "verb": "substance",
+    "name": "blackspire",
+    "color": "#1a1a22",
+    "shine": 0.15,
+    "glow": 0
+   },
+   {
+    "verb": "sky",
+    "sunHeight": 22,
+    "sunDirection": 270,
+    "sunColor": "#ffd9a0",
+    "skyColor": "#e8b57e",
+    "fog": 0.25,
+    "start": 0,
+    "duration": 90
+   },
+   {
+    "verb": "speak",
+    "start": 30,
+    "words": "No. Not this time."
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "cone",
+     "radius": 5,
+     "height": 21
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "blackspire",
+    "softness": 1,
+    "roughness": 0.1,
+    "repeat": null,
+    "start": 60,
+    "duration": 180
+   },
+   {
+    "verb": "shape",
+    "mode": "carve",
+    "form": {
+     "kind": "ball",
+     "radius": 2
+    },
+    "at": [
+     0,
+     12,
+     3
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 2,
+    "roughness": 0.6,
+    "repeat": null,
+    "start": 280,
+    "duration": 40
+   },
+   {
+    "verb": "sky",
+    "sunHeight": 6,
+    "sunDirection": 300,
+    "sunColor": "#ff7d3a",
+    "skyColor": "#3d2a3f",
+    "fog": 0.4,
+    "start": 360,
+    "duration": 200
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 7.7,
+ "tokens": 1408
+}

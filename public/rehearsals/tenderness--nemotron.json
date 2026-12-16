@@ -1,0 +1,43 @@
+{
+ "scene": "tenderness",
+ "mind": "nemotron",
+ "passage": {
+  "intent": "I want to build a small seat of clay beside the pool so I can watch it without touching the uneven edge, because I am afraid to change it further and I want to keep it safe.",
+  "steps": [
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "mound",
+     "radius": 3,
+     "height": 1
+    },
+    "at": [
+     16,
+     2,
+     8
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 1.5,
+    "roughness": 0.25,
+    "repeat": null,
+    "start": 0,
+    "duration": 60
+   },
+   {
+    "verb": "sky",
+    "sunHeight": -5,
+    "sunDirection": 190,
+    "sunColor": "#3e2f23",
+    "skyColor": "#1c1426",
+    "fog": 0.2,
+    "start": 60,
+    "duration": 300
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 62.4,
+ "tokens": 6607
+}

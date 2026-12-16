@@ -1,0 +1,47 @@
+{
+ "scene": "genesis",
+ "mind": "glm",
+ "passage": {
+  "intent": "Before touching anything, I want to see what I have — so I will raise the first dawn and let the light show me the bare island as it is.",
+  "steps": [
+   {
+    "verb": "sky",
+    "sunHeight": -20,
+    "sunDirection": 0,
+    "sunColor": "#2a3550",
+    "skyColor": "#0a0d18",
+    "fog": 0.1,
+    "start": 0,
+    "duration": 10
+   },
+   {
+    "verb": "sky",
+    "sunHeight": 8,
+    "sunDirection": 0,
+    "sunColor": "#e8a05c",
+    "skyColor": "#3d4a6b",
+    "fog": 0.25,
+    "start": 60,
+    "duration": 240
+   },
+   {
+    "verb": "speak",
+    "start": 300,
+    "words": "So this is what there is."
+   },
+   {
+    "verb": "sky",
+    "sunHeight": 22,
+    "sunDirection": 15,
+    "sunColor": "#f5d9a8",
+    "skyColor": "#8fa3c4",
+    "fog": 0.15,
+    "start": 320,
+    "duration": 240
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 5.5,
+ "tokens": 1181
+}

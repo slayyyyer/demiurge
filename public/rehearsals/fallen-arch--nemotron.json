@@ -1,0 +1,33 @@
+{
+ "scene": "fallen-arch",
+ "mind": "nemotron",
+ "passage": {
+  "intent": "I want to raise a low, broad mound where the arch fell, so the wind has nothing to grip and I have something quiet to look at.",
+  "steps": [
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "mound",
+     "radius": 15,
+     "height": 2
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 4,
+    "roughness": 0.2,
+    "repeat": null,
+    "start": 0,
+    "duration": 400
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 77.6,
+ "tokens": 6638
+}
