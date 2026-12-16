@@ -1,6 +1,7 @@
 [
  "anger--glm.json",
  "anger--nemotron.json",
+ "fallen-arch--glm.json",
  "fallen-arch--nemotron.json",
  "genesis--glm.json",
  "genesis--nemotron.json",
@@ -8,5 +9,6 @@
  "obsession--nemotron.json",
  "should-not-stand--glm.json",
  "should-not-stand--nemotron.json",
+ "tenderness--glm.json",
  "tenderness--nemotron.json"
 ]

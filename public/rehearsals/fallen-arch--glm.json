@@ -1,0 +1,109 @@
+{
+ "scene": "fallen-arch",
+ "mind": "glm",
+ "passage": {
+  "intent": "The arch fell because I built it tall and alone; I will raise it again smaller and heavier, rooted, so the wind has less to say to it.",
+  "steps": [
+   {
+    "verb": "sky",
+    "sunHeight": 12,
+    "sunDirection": 20,
+    "sunColor": "#c9b8a6",
+    "skyColor": "#8b9099",
+    "fog": 0.35,
+    "start": 0,
+    "duration": 90
+   },
+   {
+    "verb": "substance",
+    "name": "greyroot",
+    "color": "#6e675c",
+    "shine": 0.05,
+    "glow": 0
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "block",
+     "width": 4,
+     "height": 1,
+     "depth": 4
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "greyroot",
+    "softness": 3,
+    "roughness": 0.7,
+    "repeat": null,
+    "start": 90,
+    "duration": 30
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "arch",
+     "width": 9,
+     "height": 8,
+     "thickness": 3
+    },
+    "at": [
+     0,
+     3,
+     0
+    ],
+    "turn": 0,
+    "substance": "greyroot",
+    "softness": 1,
+    "roughness": 0.6,
+    "repeat": null,
+    "start": 140,
+    "duration": 220
+   },
+   {
+    "verb": "speak",
+    "start": 420,
+    "words": "Lower this time. Stay."
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "mound",
+     "radius": 6,
+     "height": 2
+    },
+    "at": [
+     0,
+     2,
+     0
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 5,
+    "roughness": 0.9,
+    "repeat": null,
+    "start": 440,
+    "duration": 100
+   },
+   {
+    "verb": "sky",
+    "sunHeight": 30,
+    "sunDirection": 35,
+    "sunColor": "#e8dcc8",
+    "skyColor": "#a8adb5",
+    "fog": 0.2,
+    "start": 440,
+    "duration": 160
+   }
+  ]
+ },
+ "refused": [],
+ "seconds": 11,
+ "tokens": 1603
+}

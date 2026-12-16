@@ -1,0 +1,90 @@
+{
+ "scene": "tenderness",
+ "mind": "glm",
+ "passage": {
+  "intent": "I will mend the pool's rim tonight because I have decided its unevenness was never choice but neglect, and I want it held rather than perfect.",
+  "steps": [
+   {
+    "verb": "sky",
+    "sunHeight": 12,
+    "sunDirection": 250,
+    "sunColor": "#ffb066",
+    "skyColor": "#5a4a6a",
+    "fog": 0.15,
+    "start": 0,
+    "duration": 90
+   },
+   {
+    "verb": "substance",
+    "name": "darksilt",
+    "color": "#3a3228",
+    "shine": 0.05,
+    "glow": 0
+   },
+   {
+    "verb": "shape",
+    "mode": "add",
+    "form": {
+     "kind": "ring",
+     "radius": 2.8,
+     "thickness": 1.2
+    },
+    "at": [
+     12,
+     2,
+     8
+    ],
+    "turn": 0,
+    "substance": "darksilt",
+    "softness": 3,
+    "roughness": 0.3,
+    "repeat": null,
+    "start": 60,
+    "duration": 120
+   },
+   {
+    "verb": "shape",
+    "mode": "carve",
+    "form": {
+     "kind": "ball",
+     "radius": 1.8
+    },
+    "at": [
+     12,
+     1.4,
+     8
+    ],
+    "turn": 0,
+    "substance": "clay",
+    "softness": 2,
+    "roughness": 0.2,
+    "repeat": null,
+    "start": 200,
+    "duration": 90
+   },
+   {
+    "verb": "speak",
+    "start": 420,
+    "words": "There. A lip, not a wall. Keep the sky."
+   },
+   {
+    "verb": "sky",
+    "sunHeight": 4,
+    "sunDirection": 250,
+    "sunColor": "#d97a4a",
+    "skyColor": "#43395c",
+    "fog": 0.2,
+    "start": 430,
+    "duration": 170
+   }
+  ]
+ },
+ "refused": [
+  {
+   "index": 4,
+   "reason": "height must be 1 to 40, not 0.8"
+  }
+ ],
+ "seconds": 9.5,
+ "tokens": 1542
+}
