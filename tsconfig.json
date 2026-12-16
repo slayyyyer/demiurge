@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "ESNext", "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["@webgpu/types", "node", "vite/client"],
+    "strict": true, "noUncheckedIndexedAccess": false, "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true, "noEmit": true, "skipLibCheck": true
+  },
+  "include": ["src", "tests", "rehearsal", "vite.config.ts"]
+}
