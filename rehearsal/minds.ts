@@ -12,8 +12,8 @@ export const mostTokens = (mind: Mind) => mind.room + 3000
 
 const google = { url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', keyName: 'GOOGLE_KEY' }
 const openrouter = { url: 'https://openrouter.ai/api/v1/chat/completions', keyName: 'OPENROUTER_KEY' }
-// Google shows its limits only inside the account, so these are cautious guesses.
-const googleLimits = { room: 4500, tokensPerMinute: 8000, tokensPerDay: 200_000, requestsPerDay: 100 }
+// Google's free limit is 20 requests a day, and its "too busy" replies count. The token limits are cautious guesses.
+const googleLimits = { room: 4500, tokensPerMinute: 8000, tokensPerDay: 200_000, requestsPerDay: 20 }
 // OpenRouter's free models allow 50 requests a day between them, and it publishes no token limit.
 const openrouterLimits = { room: 12_000, tokensPerMinute: Infinity, tokensPerDay: Infinity, requestsPerDay: 25 }
 
