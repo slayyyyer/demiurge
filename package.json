@@ -7,7 +7,7 @@
     "dev": "vite",
     "test": "vitest run",
     "check": "tsc --noEmit",
-    "rehearse": "node --env-file-if-exists=.env rehearsal/run.ts"
+    "rehearse": "node --dns-result-order=ipv4first --env-file-if-exists=.env rehearsal/run.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"
