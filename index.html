@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demiurge: first arch</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #14161b; color: #efe6d8; overflow: hidden; }
+  body { font: 15px/1.5 Georgia, 'Times New Roman', serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  #words {
+    position: fixed; left: 0; top: 0; margin: 0; max-width: 300px; text-align: center; font-size: 21px; font-style: italic;
+    text-shadow: 0 1px 12px rgb(0 0 0 / .75), 0 0 3px rgb(0 0 0 / .6); opacity: 0; transition: opacity 1.4s; pointer-events: none;
+  }
+  #words.heard { opacity: 1; }
+  #controls {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 14px; align-items: center;
+    padding: 8px 16px; border-radius: 8px; background: rgb(16 18 23 / .72); transition: opacity .8s; white-space: nowrap;
+  }
+  .quiet #controls:not(:focus-within) { opacity: 0; }
+  .stopped #controls, .stopped canvas { display: none; }
+  #scrub { width: min(34vw, 380px); accent-color: #e5a868; }
+  button, select {
+    font: inherit; color: inherit; background: transparent; border: 1px solid rgb(239 230 216 / .35); border-radius: 5px; padding: 3px 10px;
+  }
+  select option { color: #14161b; }
+  button { min-width: 96px; cursor: pointer; }
+  button:hover, select:hover { border-color: rgb(239 230 216 / .8); }
+  :focus-visible { outline: 2px solid #e5a868; outline-offset: 2px; }
+  #readout { position: fixed; left: 16px; top: 14px; margin: 0; font: 13px/1.5 Consolas, ui-monospace, monospace; white-space: pre; text-shadow: 0 1px 3px #000; }
+  #message { position: fixed; inset: 0; margin: 0; display: grid; place-content: center; padding: 24px; text-align: center; font-size: 19px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="A small world of clay, being shaped"></canvas>
+<p id="words" aria-live="polite"></p>
+<pre id="readout" hidden></pre>
+<div id="controls">
+  <button id="pause">Pause</button>
+  <input id="scrub" type="range" min="0" max="300" step="0.5" value="0" aria-label="Moment in the passage">
+  <label>Speed <select id="speed"><option value="1">1×</option><option value="8">8×</option><option value="20">20×</option></select></label>
+</div>
+<p id="message" hidden></p>
+<script type="module" src="/src/viewer/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "intent": "Bare ground at dusk. Give it one thing worth walking towards.",
+  "steps": [
+    { "verb": "sky", "sunHeight": 14, "sunDirection": 215, "sunColor": "#ffd2a1", "skyColor": "#8ea3b8", "fog": 0.55, "start": 0, "duration": 5 },
+    { "verb": "speak", "start": 8, "words": "Too flat here." },
+    { "verb": "shape", "mode": "add", "form": { "kind": "mound", "radius": 24, "height": 8 }, "at": [0, 1.5, 0], "turn": 0, "substance": "clay", "softness": 5, "roughness": 0.45, "repeat": null, "start": 15, "duration": 60 },
+    { "verb": "substance", "name": "pale stone", "color": "#d9cfbd", "shine": 0.35, "glow": 0 },
+    { "verb": "shape", "mode": "add", "form": { "kind": "arch", "width": 15, "height": 14, "thickness": 3 }, "at": [0, 8.6, 0], "turn": 35, "substance": "pale stone", "softness": 1.2, "roughness": 0.3, "repeat": null, "start": 85, "duration": 65 },
+    { "verb": "shape", "mode": "add", "form": { "kind": "block", "width": 2.2, "height": 6, "depth": 1.5 }, "at": [-21, 2.4, 13], "turn": 60, "substance": "pale stone", "softness": 0.8, "roughness": 0.4, "repeat": { "count": 6, "offset": [9, 0, 7], "turn": 25 }, "start": 155, "duration": 60 },
+    { "verb": "shape", "mode": "carve", "form": { "kind": "ball", "radius": 8 }, "at": [19, 5.2, -17], "turn": 0, "substance": "clay", "softness": 2.5, "roughness": 0.2, "repeat": null, "start": 200, "duration": 35 },
+    { "verb": "sky", "sunHeight": 5, "sunDirection": 235, "sunColor": "#ff8a4c", "skyColor": "#5d6f95", "fog": 0.4, "start": 205, "duration": 70 },
+    { "verb": "substance", "name": "ember", "color": "#ffb066", "shine": 0.2, "glow": 0.9 },
+    { "verb": "shape", "mode": "add", "form": { "kind": "ball", "radius": 1.5 }, "at": [0, 13.5, 0], "turn": 0, "substance": "ember", "softness": 0, "roughness": 0, "repeat": null, "start": 245, "duration": 45 },
+    { "verb": "speak", "start": 292, "words": "There." },
+    { "verb": "sky", "sunHeight": 3, "sunDirection": 238, "sunColor": "#ff7a3c", "skyColor": "#4a5a82", "fog": 0.4, "start": 290, "duration": 10 }
+  ]
+}
