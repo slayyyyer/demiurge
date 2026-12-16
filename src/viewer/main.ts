@@ -1,4 +1,5 @@
-import { PassageSchema, type Vec3 } from '../shared/passage.ts'
+import { checkPassage, type Refusal } from '../shared/gate.ts'
+import type { Vec3 } from '../shared/passage.ts'
 import type { Frame } from '../shared/player.ts'
 import { Camera } from './camera.ts'
 import { Renderer } from './renderer.ts'
@@ -21,8 +22,12 @@ async function begin() {
 
   const path = asked.get('passage') ?? 'passages/first-arch.json'
   const reply = await fetch(path).catch(() => null)
-  const passage = PassageSchema.safeParse(reply?.ok ? await reply.json().catch(() => null) : null)
-  if (!passage.success) return say(`There's no passage to play at ${path}.`)
+  const found: unknown = reply?.ok ? await reply.json().catch(() => null) : null
+  // A rehearsal wraps its passage with notes, including what the gate already refused.
+  const recording = found && typeof found === 'object' && 'passage' in found ? (found as { passage: unknown; refused?: Refusal[] }) : null
+  const { passage, refused: refusedNow } = checkPassage(recording ? recording.passage : found)
+  const refused = [...(recording?.refused ?? []), ...refusedNow]
+  if (!passage.steps.length) return say(`There's no passage to play at ${path}.`)
 
   const worker = new Worker(new URL('./world.worker.ts', import.meta.url), { type: 'module' })
   const tell = (m: ToWorker) => worker.postMessage(m)
@@ -56,7 +61,7 @@ async function begin() {
     }
     shownAt = data.seconds
   }
-  tell({ type: 'load', passage: passage.data })
+  tell({ type: 'load', passage })
 
   const label = () => { pause.textContent = playing ? 'Pause' : length && clock >= length ? 'Play again' : 'Play' }
   pause.onclick = () => {
@@ -124,6 +129,7 @@ async function begin() {
         `${(1000 / mean).toFixed(0)} fps average, slowest 5% at ${(1000 / sorted[Math.floor(sorted.length * 0.95)]).toFixed(0)}`,
         `${canvas.width} × ${canvas.height}, clay updated in ${workMs.toFixed(0)} ms`,
         renderer.card || 'graphics card not named',
+        ...refused.map(r => `refused ${r.index < 0 ? 'everything' : `step ${r.index + 1}`}: ${r.reason}`),
       ].join('\n')
     }
   }

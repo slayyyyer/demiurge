@@ -145,10 +145,20 @@ export function applyShape(field: Field, step: ShapeStep, material: number, grow
   return changed!
 }
 
+/** The space one copy can change, including the clay it blends with. */
+function affected(step: ShapeStep): Box {
+  const margin = Math.max(step.softness, REACH) + step.roughness * 1.5, { min, max } = copyBounds(step)
+  return { min: min.map(v => v - margin) as Vec3, max: max.map(v => v + margin) as Vec3 }
+}
+
+/** How many cells a step works through each time it's drawn, all copies counted. */
+export const shapeCost = (step: ShapeStep): number => copiesOf(step).reduce((sum, copy) => {
+  const cells = cellsIn(affected(copy))
+  return cells ? sum + cells.hi.reduce((size, hi, a) => size * (hi - cells.lo[a] + 1), 1) : sum
+}, 0)
+
 export function applyCopy(field: Field, step: ShapeStep, material: number, growth: number): Box {
-  const margin = Math.max(step.softness, REACH) + step.roughness * 1.5
-  const tight = copyBounds(step)
-  const box: Box = { min: tight.min.map(v => v - margin) as Vec3, max: tight.max.map(v => v + margin) as Vec3 }
+  const box = affected(step)
   const cells = cellsIn(box)
   if (!cells || !(growth > 0)) return box
   const { lo, hi } = cells, distanceTo = grownDistance(step, Math.min(1, growth))

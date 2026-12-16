@@ -2,7 +2,7 @@
 
 ## Test 1: does rising clay look like creation?
 
-**Verdict:** waiting for Justin. Open the page and watch `first-arch` at 8×, then at 1×.
+**Verdict:** passed, 2026-12-16. Justin: "Feels like creation."
 
 ### Speed, measured 2026-12-16
 
