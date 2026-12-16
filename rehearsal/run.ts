@@ -95,4 +95,5 @@ if (import.meta.main) {
   })))
   for (const note of report.notes) console.log(note)
   if (report.notes.length) console.log('Copy .env.example to .env and put the free keys in it. Never paste them anywhere else.')
+  if (report.made.length || report.skipped.length) console.log('To watch and mark them without names: npm run dev, then http://localhost:4747/gallery.html')
 }
