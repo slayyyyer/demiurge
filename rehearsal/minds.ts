@@ -10,15 +10,11 @@ export type Answer = { ok: true; json: unknown; tokens: number } | { ok: false; 
 /** The most one thought can cost, prompt and answer together. */
 export const mostTokens = (mind: Mind) => mind.room + 3000
 
-const google = { url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', keyName: 'GOOGLE_KEY' }
 const openrouter = { url: 'https://openrouter.ai/api/v1/chat/completions', keyName: 'OPENROUTER_KEY' }
-// Google's free limit is 20 requests a day, and its "too busy" replies count. The token limits are cautious guesses.
-const googleLimits = { room: 4500, tokensPerMinute: 8000, tokensPerDay: 200_000, requestsPerDay: 20 }
 // OpenRouter's free models allow 50 requests a day between them, and it publishes no token limit.
 const openrouterLimits = { room: 12_000, tokensPerMinute: Infinity, tokensPerDay: Infinity, requestsPerDay: 25 }
 
 export const minds: Mind[] = [
-  { id: 'gemini', model: 'gemini-4-hydrogen', ...google, ...googleLimits },
   { id: 'glm', model: 'z-ai/glm-5.3:free', ...openrouter, ...openrouterLimits },
   { id: 'nemotron', model: 'nvidia/nemotron-3.5-super-vl:free', ...openrouter, ...openrouterLimits },
 ]
@@ -48,7 +44,7 @@ export async function ask(mind: Mind, system: string, scene: string, fetcher: ty
     const text = await reply.text(), body = parsed(text) as any
     const choice = body?.choices?.[0]
     // OpenRouter can answer 200 and put the model host's own error in the body.
-    const error = (Array.isArray(body) ? body[0] : body)?.error ?? choice?.error
+    const error = body?.error ?? choice?.error
     if (!reply.ok || error) {
       const status = reply.ok ? Number(error?.code) || 500 : reply.status
       const detail = error?.metadata?.raw ? ` (${typeof error.metadata.raw === 'string' ? error.metadata.raw : JSON.stringify(error.metadata.raw)})` : ''

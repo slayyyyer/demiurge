@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { ask, minds } from '../rehearsal/minds.ts'
 import { character, schemaText, scenes } from '../rehearsal/scenes.ts'
 
-beforeEach(() => { vi.stubEnv('GOOGLE_KEY', 'test-secret'); vi.stubEnv('OPENROUTER_KEY', 'test-secret') })
+beforeEach(() => { vi.stubEnv('OPENROUTER_KEY', 'test-secret') })
 afterEach(() => vi.unstubAllEnvs())
 
 const reply = (body: unknown, status = 200, headers = {}) =>
@@ -53,8 +53,7 @@ test('a refused key is explained without repeating it', async () => {
   expect(JSON.stringify(answer)).not.toContain('test-secret')
 })
 
-test("Google's list-shaped errors and plain-text errors are both readable", async () => {
-  expect(await ask(minds[0], 'a', 'b', reply([{ error: { message: 'model not found' } }], 404))).toMatchObject({ reason: expect.stringContaining('model not found') })
+test('a plain-text error is readable', async () => {
   expect(await ask(minds[0], 'a', 'b', reply('<html>bad gateway</html>', 502))).toMatchObject({ ok: false, retryAfter: 10 })
 })
 
@@ -66,8 +65,9 @@ test('a failure inside a successful-looking reply is still a failure', async () 
     .toMatchObject({ ok: false, retryAfter: 10, reason: expect.stringContaining('host fell over') })
 })
 
-test('the two OpenRouter models share its 50 free requests a day', () => {
+test('the lineup is the two OpenRouter models, sharing its 50 free requests a day', () => {
   const shared = minds.filter(m => m.keyName === 'OPENROUTER_KEY')
+  expect(minds.map(m => m.id)).toEqual(['glm', 'nemotron'])
   expect(shared).toHaveLength(2)
   expect(shared.reduce((sum, m) => sum + m.requestsPerDay, 0)).toBeLessThanOrEqual(50)
   for (const mind of shared) expect(mind.model).toMatch(/:free$/)

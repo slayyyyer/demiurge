@@ -12,9 +12,20 @@ function scramble(text: string): number {
   return (h ^ (h >>> 13)) >>> 0
 }
 
-/** Which model hides behind A, B and C in a scene: always the same for that scene, different between scenes. */
+/**
+ * Which model hides behind A, B and C in a scene: always the same for that scene, different between scenes.
+ * Over all the scenes each model takes each letter equally often (when the scenes share out evenly), in an irregular order.
+ */
 export function blindOrder(scene: string, mindIds: string[]): string[] {
-  return [...mindIds].sort((a, b) => scramble(`${scene}/${a}`) - scramble(`${scene}/${b}`))
+  const sorted = [...mindIds].sort(), key = sorted.join('/'), n = sorted.length || 1
+  // Turn k puts each model k letters along. Deal the turns out evenly, then shuffle which scene gets which.
+  const turns = sceneIds.map((_, i) => i % n)
+  for (let i = turns.length - 1; i > 0; i--) {
+    const j = scramble(`${key}#${i}`) % (i + 1);
+    [turns[i], turns[j]] = [turns[j], turns[i]]
+  }
+  const turn = turns[sceneIds.indexOf(scene)] ?? scramble(scene) % n
+  return sorted.map((_, letter) => sorted[(letter + turn) % n])
 }
 
 /** How each model did over the recordings that were marked, best first. `refused` is a share of everything it asked for. */

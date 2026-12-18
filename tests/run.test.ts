@@ -2,14 +2,19 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { ask, minds, type Answer } from '../rehearsal/minds.ts'
+import { ask, type Answer, type Mind } from '../rehearsal/minds.ts'
 import { rehearse } from '../rehearsal/run.ts'
 import { ball } from './helpers.ts'
+
+// Made-up models on two providers, so these tests don't depend on which real models are in the lineup.
+const mind = (id: string, keyName: string): Mind =>
+  ({ id, model: id, url: 'https://example.test', keyName, room: 4500, tokensPerMinute: 8000, tokensPerDay: 200_000, requestsPerDay: 100 })
+const minds = [mind('one', 'FIRST_KEY'), mind('two', 'SECOND_KEY'), mind('three', 'SECOND_KEY')]
 
 let outDir: string
 beforeEach(() => {
   outDir = mkdtempSync(join(tmpdir(), 'demiurge-'))
-  vi.stubEnv('GOOGLE_KEY', 'test-secret'); vi.stubEnv('OPENROUTER_KEY', 'test-secret')
+  vi.stubEnv('FIRST_KEY', 'test-secret'); vi.stubEnv('SECOND_KEY', 'test-secret')
 })
 afterEach(() => { rmSync(outDir, { recursive: true }); vi.unstubAllEnvs() })
 
@@ -72,10 +77,10 @@ test('a busy reply is waited out, but a wait of hours ends that model for now', 
 })
 
 test('a missing key skips that provider only', async () => {
-  vi.stubEnv('GOOGLE_KEY', '')
+  vi.stubEnv('FIRST_KEY', '')
   const report = await rehearse({ ask: async () => good, minds, outDir, sleep })
   expect(recordings()).toHaveLength(12)
-  expect(report.notes.join()).toContain('GOOGLE_KEY')
+  expect(report.notes.join()).toContain('FIRST_KEY')
 })
 
 test('recordings and the report never contain a key', async () => {
