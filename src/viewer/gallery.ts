@@ -83,7 +83,7 @@ async function begin() {
     if (wanted !== playing) {
       playing = wanted
       // replace() keeps the browser's Back button on the page rather than on earlier versions.
-      viewer.contentWindow?.location.replace(answer ? `/?passage=${encodeURIComponent(`${FOLDER}${wanted}.json`)}` : 'about:blank')
+      viewer.contentWindow?.location.replace(answer ? `./?passage=${encodeURIComponent(`${FOLDER}${wanted}.json`)}` : 'about:blank')
     }
   }
 
