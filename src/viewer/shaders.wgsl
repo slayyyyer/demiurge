@@ -10,6 +10,7 @@ struct World {
   work: vec4f,       // centre of the act; w: reach
   act: vec4f,        // x: how strongly something is being made; y: base height; z: sine of the sun's height; w: how far moving clay has slid
   looks: array<Look, 32>,
+  trail: array<vec4f, 24>,   // where the god has just been, newest first
 }
 @group(0) @binding(0) var<uniform> w: World;
 @group(0) @binding(1) var shadowMap: texture_depth_2d;
@@ -207,13 +208,34 @@ fn facingEye(at: vec3f, uv: vec2f, size: f32) -> vec4f {
   let bright = w.act.x * sin(age * 3.1416) * mix(0.4, 1.0, hash3(vec3f(id, 9.0, 9.0)));
   return Mote(facingEye(at, corner(v), 0.035 + 0.06 * hash3(vec3f(id, 4.0, 4.0))), corner(v), vec3f(1.0, 0.42, 0.11) * bright * 2.2);
 }
+// Its hands: while it works, sparks pour from it down into the rising clay.
+@vertex fn streamVertex(@builtin(vertex_index) v: u32, @builtin(instance_index) i: u32) -> Mote {
+  let id = f32(i); let life = 1.1 + 0.9 * hash3(vec3f(id, 3.0, 8.0));
+  let clock = w.eye.w / life + hash3(vec3f(id, 6.0, 2.0)); let age = fract(clock); let born = floor(clock);
+  let a = hash3(vec3f(id, born, 13.0)) * 6.283; let r = w.work.w * 0.55 * sqrt(hash3(vec3f(id, born, 29.0)));
+  let end = vec3f(w.work.x + cos(a) * r, mix(w.act.y, w.work.y, 0.5 + 0.5 * hash3(vec3f(born, id, 5.0))), w.work.z + sin(a) * r);
+  let start = w.god.xyz + (vec3f(hash3(vec3f(id, born, 1.0)), hash3(vec3f(id, born, 2.0)), hash3(vec3f(id, born, 3.0))) - 0.5) * 0.6;
+  let bend = mix(start, end, 0.5) + vec3f(0.0, 1.5, 0.0);
+  let t = age * age;
+  var at = mix(mix(start, bend, t), mix(bend, end, t), t);
+  at += (vec3f(noise(at * 0.6 + w.eye.w * 0.5), 0.5, noise(at.zyx * 0.6 - w.eye.w * 0.5)) - 0.5) * 0.8 * sin(age * 3.1416);
+  let bright = w.act.x * w.god.w * sin(age * 3.1416) * mix(0.5, 1.0, hash3(vec3f(id, 7.0, 7.0)));
+  return Mote(facingEye(at, corner(v), 0.05 + 0.05 * hash3(vec3f(id, 9.0, 1.0))), corner(v), vec3f(1.0, 0.6, 0.25) * bright * 2.4);
+}
+// A fading wisp behind it, so it reads as something that moves rather than a star.
+@vertex fn trailVertex(@builtin(vertex_index) v: u32, @builtin(instance_index) i: u32) -> Mote {
+  let k = f32(i) / 24.0; let fade = (1.0 - k) * (1.0 - k);
+  return Mote(facingEye(w.trail[i].xyz, corner(v), mix(0.6, 0.15, k)), corner(v), vec3f(1.0, 0.55, 0.22) * w.god.w * fade * 0.6);
+}
 @vertex fn godVertex(@builtin(vertex_index) v: u32) -> Mote {
-  return Mote(facingEye(w.god.xyz, corner(v), 3.2), corner(v), vec3f(1.0, 0.63, 0.26) * w.god.w);
+  return Mote(facingEye(w.god.xyz, corner(v), 2.2), corner(v), vec3f(1.0, 0.55, 0.2) * w.god.w);
 }
 @fragment fn moteFragment(v: Mote) -> @location(0) vec4f {
   return vec4f(v.color * pow(max(1.0 - length(v.uv), 0.0), 2.0), 0.0);
 }
 @fragment fn godFragment(v: Mote) -> @location(0) vec4f {
   let r = length(v.uv);
-  return vec4f(v.color * ((1.0 - smoothstep(0.02, 0.07, r)) * 5.0 + pow(max(1.0 - r, 0.0), 4.0) * 0.5), 0.0);
+  // A bright core about half a metre wide, a softer body around it, and a wide faint halo.
+  let flicker = 1.0 + 0.12 * sin(w.eye.w * 9.0 + r * 30.0) * (1.0 - smoothstep(0.0, 0.3, r));
+  return vec4f(v.color * flicker * ((1.0 - smoothstep(0.06, 0.13, r)) * 6.0 + (1.0 - smoothstep(0.1, 0.35, r)) * 1.0 + pow(max(1.0 - r, 0.0), 4.0) * 0.3), 0.0);
 }

@@ -4,10 +4,13 @@ import finishCode from './finish.wgsl?raw'
 import { cross, lookAt, multiply, orthographic, perspective, sub, unit } from './math.ts'
 import worldCode from './shaders.wgsl?raw'
 import type { ChunkMesh } from './world.worker.ts'
+import { TRAIL } from './body.ts'
 
 export type Scene = {
   eye: Vec3; target: Vec3; seconds: number; sky: Sky; looks: Look[]
   god: Vec3; godBrightness: number; focus: Vec3; reach: number; making: number
+  /** Where the god has just been, newest first. */
+  trail: Vec3[]
   /** How far clay that just changed has slid from its old surface to its new one, 0 to 1. */
   slide: number
 }
@@ -16,14 +19,15 @@ type Targets = {
   textures: GPUTexture[]; many: GPUTextureView; depth: GPUTextureView; a: GPUTextureView; b: GPUTextureView; picture: GPUTextureView
   bright: GPUBindGroup; across: GPUBindGroup; down: GPUBindGroup; finish: GPUBindGroup
 }
-type Pipes = Record<'shadow' | 'clay' | 'sky' | 'sea' | 'mote' | 'god' | 'bright' | 'across' | 'down' | 'finish', GPURenderPipeline>
+type Pipes = Record<'shadow' | 'clay' | 'sky' | 'sea' | 'mote' | 'stream' | 'trail' | 'god' | 'bright' | 'across' | 'down' | 'finish', GPURenderPipeline>
 
-const FOV = 0.82, SHADOW = 2048, SAMPLES = 4, MOTES = 260, MAX_LOOKS = 32
+const FOV = 0.82, SHADOW = 2048, SAMPLES = 4, MOTES = 260, STREAM = 140, MAX_LOOKS = 32
 /** Bytes per vertex, matching STRIDE in the worker. */
 const VERTEX_BYTES = 36
 const HDR: GPUTextureFormat = 'rgba16float'
 const LOOKS_AT = 72
-const UNIFORM_FLOATS = LOOKS_AT + MAX_LOOKS * 8
+const TRAIL_AT = LOOKS_AT + MAX_LOOKS * 8
+const UNIFORM_FLOATS = TRAIL_AT + TRAIL * 4
 
 const linear = (hex: string): Vec3 => [1, 3, 5].map(i => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2) as Vec3
 const smooth = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) }
@@ -116,6 +120,8 @@ export class Renderer {
       sky: drawn('screenVertex', 'skyFragment', { write: false, compare: 'less-equal' }),
       sea: drawn('seaVertex', 'seaFragment', { write: true, blend: over }),
       mote: drawn('moteVertex', 'moteFragment', { write: false, blend: add }),
+      stream: drawn('streamVertex', 'moteFragment', { write: false, blend: add }),
+      trail: drawn('trailVertex', 'moteFragment', { write: false, blend: add }),
       god: drawn('godVertex', 'godFragment', { write: false, blend: add }),
       bright: flat('brightFragment', HDR),
       across: flat('acrossFragment', HDR),
@@ -200,6 +206,7 @@ export class Renderer {
     ], 32)
     s.looks.slice(0, MAX_LOOKS).forEach((l, i) =>
       d.set([...linear(l.substance.color), l.substance.shine, l.substance.glow, l.heat, 0, 0], LOOKS_AT + i * 8))
+    s.trail.slice(0, TRAIL).forEach((p, i) => d.set([...p, 0], TRAIL_AT + i * 4))
     this.device.queue.writeBuffer(this.uniforms, 0, d)
     this.project = ([x, y, z]) => {
       const at = (r: number) => viewProj[r] * x + viewProj[4 + r] * y + viewProj[8 + r] * z + viewProj[12 + r]
@@ -230,7 +237,8 @@ export class Renderer {
     main.setPipeline(p.clay); clay(main)
     main.setPipeline(p.sky); main.draw(3)
     main.setPipeline(p.sea); main.draw(6)
-    if (scene.making > 0.01) { main.setPipeline(p.mote); main.draw(6, MOTES) }
+    if (scene.making > 0.01) { main.setPipeline(p.mote); main.draw(6, MOTES); main.setPipeline(p.stream); main.draw(6, STREAM) }
+    main.setPipeline(p.trail); main.draw(6, TRAIL)
     main.setPipeline(p.god); main.draw(6)
     main.end()
 

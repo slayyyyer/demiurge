@@ -1,6 +1,6 @@
 import { checkPassage, type Refusal } from '../shared/gate.ts'
-import type { Vec3 } from '../shared/passage.ts'
 import type { Frame } from '../shared/player.ts'
+import { Body } from './body.ts'
 import { Camera } from './camera.ts'
 import { Renderer } from './renderer.ts'
 import type { FromWorker, ToWorker } from './world.worker.ts'
@@ -37,7 +37,8 @@ async function begin() {
   let clock = Number(asked.get('t') ?? 0) || 0, playing = !asked.has('t'), length = 0
   let waiting = true, shown: Frame | null = null, shownAt = -Infinity, workMs = 0
   let replied = 0, changed = 0, gap = 1
-  let god: Vec3 = [3, 9, 3], making = 0, saying: string | null = null, sayingUntil = 0
+  const body = new Body(still)
+  let saying: string | null = null, sayingUntil = 0
   const wanted = Number(asked.get('speed')) > 0 ? String(Number(asked.get('speed'))) : '8'
   if (![...speedPick.options].some(o => o.value === wanted)) speedPick.add(new Option(`${wanted}×`, wanted))
   speedPick.value = wanted
@@ -47,6 +48,7 @@ async function begin() {
     if (data.type === 'loaded') { length = data.length; scrub.max = String(length); scrub.value = String(clock); label(); return }
     shown = data.frame; workMs = data.workMs; camera.clearance = data.eyeClearance
     const jumped = Math.abs(data.seconds - shownAt) > 3 * Number(speedPick.value), now = performance.now()
+    if (jumped) body.jump({ ...data.frame, speaking: false })
     if (data.meshes.length) {
       renderer.setChunks(data.meshes)
       gap = jumped ? 1 : Math.min(400, now - replied)
@@ -95,24 +97,17 @@ async function begin() {
 
     const { focus, reach } = shown, seconds = now / 1000
     camera.update(dt, focus, reach)
-    making += (shown.making - making) * (1 - Math.exp(-dt * 2.5))
-    const round = seconds * (still ? 0.1 : 0.35), wide = reach * 0.9 + 2.5
-    const goal: Vec3 = [
-      focus[0] + Math.cos(round) * wide,
-      focus[1] + reach * 0.55 + 2 + Math.sin(seconds * 0.8) * 0.6,
-      focus[2] + Math.sin(round) * wide,
-    ]
-    god = god.map((v, i) => v + (goal[i] - v) * (1 - Math.exp(-dt * 0.9))) as Vec3
+    body.update(dt, seconds, { ...shown, speaking: saying !== null && now < sayingUntil })
 
     const scale = Math.min(devicePixelRatio, 1920 / innerWidth)
     renderer.draw({
       eye: camera.eye, target: camera.target, seconds: seconds % 10000, sky: shown.sky, looks: shown.looks,
-      god, godBrightness: 1.1 + making * 0.9 + Math.sin(seconds * 2.1) * 0.08, focus, reach, making,
+      god: body.at, godBrightness: body.brightness, trail: body.trail, focus, reach, making: body.busy,
       slide: Math.min(1, (performance.now() - changed) / gap),
     }, Math.round(innerWidth * scale), Math.round(innerHeight * scale))
 
     words.classList.toggle('heard', saying !== null && now < sayingUntil)
-    const spot = renderer.project(god)
+    const spot = renderer.project(body.at)
     if (spot) {
       const keep = (v: number, size: number, pad: number) => Math.min(size - pad, Math.max(pad, v))
       const x = keep(spot[0] * innerWidth, innerWidth, 170), y = keep(spot[1] * innerHeight + 46, innerHeight, 90)

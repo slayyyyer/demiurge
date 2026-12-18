@@ -8,7 +8,7 @@ export type Substance = Omit<SubstanceStep, 'verb'>
 export type Look = { substance: Substance; heat: number }
 export type Frame = {
   chunks: number[]; sky: Sky; looks: Look[]; words: string | null
-  focus: Vec3; reach: number; making: number; done: boolean
+  focus: Vec3; reach: number; wide: number; top: number; making: number; done: boolean
 }
 
 const CLAY: Substance = { name: 'clay', color: '#8a7763', shine: 0.15, glow: 0 }
@@ -110,16 +110,21 @@ export class Player {
     })
   }
 
-  /** Where the latest act is happening, how wide it is, and whether it's still going. */
-  private attentionAt(seconds: number): { focus: Vec3; reach: number; making: number } {
+  /**
+   * Where the latest act is happening and whether it's still going. reach is half its largest size,
+   * wide is half its size across the ground, and top is the height of its highest point.
+   */
+  private attentionAt(seconds: number): { focus: Vec3; reach: number; wide: number; top: number; making: number } {
     const step = this.shapes.findLast(s => s.start <= seconds)
-    if (!step) return { focus: [0, 4, 0], reach: 20, making: 0 }
+    if (!step) return { focus: [0, 4, 0], reach: 20, wide: 20, top: 4, making: 0 }
     const growth = this.growthOf(step, seconds), copies = copiesOf(step)
     const newest = copies.findLast((_, i) => !step.repeat || copyGrowth(i, copies.length, growth) > 0) ?? copies[0]
     const { min, max } = shapeBounds(newest)
     return {
       focus: min.map((v, a) => (v + max[a]) / 2) as Vec3,
       reach: Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2,
+      wide: Math.max(max[0] - min[0], max[2] - min[2]) / 2,
+      top: max[1],
       making: seconds < step.start + step.duration ? 1 : 0,
     }
   }

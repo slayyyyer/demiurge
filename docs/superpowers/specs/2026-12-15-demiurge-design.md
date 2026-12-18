@@ -169,7 +169,7 @@ Solitary, curious, proud of some things and ashamed of others. It speaks rarely 
 
 - The world fills the screen. No menus on arrival.
 - The camera drifts to wherever the action is. Drag or use the keys to wander. After 30 idle seconds it returns to following.
-- The god is a small light with presence. Its words appear near it, then fade.
+- The god is a small light with presence. Its words appear near it, then fade. While it makes something it works from close beside it, pouring a stream of sparks into the rising clay, with a fading wisp behind it as it moves. Afterwards it drifts out and settles by the foot of its work, dimming. When it speaks it pauses and brightens.
 - One quiet button opens the chronicle, where you can read what you missed.
 - A browser that can't run it gets a still image, the latest chronicle entry and a plain explanation.
 - With reduced motion turned on, the camera cuts gently rather than drifting, and lightning becomes a soft glow.
